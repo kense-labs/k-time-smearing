@@ -1,6 +1,6 @@
 namespace time_smearing;
 import std;
-import .internal.core;
+import .internal.time_smearing_core;
 
 struct SmearWindow {
     center_ms:      i64 = 0,
@@ -33,7 +33,7 @@ fn smear_offset(w: SmearWindow, ts_ms: i64, offset_ms: i64&) -> i64 {
         offset_ms = 1000 * w.direction;
         return 0;
     }
-    offset_ms = core::linear_smear_ms(ts_ms - start_ms, 2 * w.half_window_ms, w.direction);
+    offset_ms = time_smearing_core::linear_smear_ms(ts_ms - start_ms, 2 * w.half_window_ms, w.direction);
     return 0;
 }
 

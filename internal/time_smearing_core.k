@@ -1,4 +1,4 @@
-namespace core;
+namespace time_smearing_core;
 import std;
 
 fn linear_smear_ms(pos_ms: i64, span_ms: i64, direction: i64) -> i64 {
