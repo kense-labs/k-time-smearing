@@ -18,5 +18,11 @@ fn main() {
     let wn = time_smearing::SmearWindow { center_ms: 10000, half_window_ms: 1000, direction: -1 };
     var sm: i64 = 0;
     assert(time_smearing::smeared_time(wn, 10000, sm) == 0 && sm == 10500);
+
+    // 04: non-positive half window diagnostic
+    let bad_hw = time_smearing::SmearWindow { center_ms: 10000, half_window_ms: 0, direction: 1 };
+    let rc_hw = time_smearing::smear_offset(bad_hw, 10000, off);
+    assert(rc_hw == 2 && time_smearing::smearing_diagnostic(rc_hw) == "half_window_ms must be positive");
+    assert(time_smearing::smearing_diagnostic(0) == "ok");
     print("E2E OK");
 }
