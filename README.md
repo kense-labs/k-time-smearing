@@ -1,6 +1,6 @@
 # k-time-smearing
 
-K0060 · 闰秒平滑 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0060 · 闰秒平滑 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 闰秒线性平滑偏移器，在窗口 [center-half, center+half] 内单调平滑插入(+1s)或删除(-1s)闰秒偏移，窗口外保持常值无跳变。
 
@@ -11,7 +11,7 @@ K0060 · 闰秒平滑 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import time_smearing;`：
 
 ```sh
-k add kense-labs/k-time-smearing --version "^0.1.0"
+k add kense-labs/k-time-smearing --version "^0.1.1"
 k lock
 k audit
 ```
