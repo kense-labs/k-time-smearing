@@ -1,0 +1,8 @@
+{
+  "scope": "闰秒线性平滑偏移器，在窗口 [center-half, center+half] 内单调平滑插入(+1s)或删除(-1s)闰秒偏移，窗口外保持常值无跳变。",
+  "domain": "方向 -1/0/1/2、半窗 0/1000 与窗口前/中/后时刻组合，验证参数拒绝、端点连续与线性单调性。",
+  "mutant": [
+    "if w.direction != 1 && w.direction != -1",
+    "if w.direction == 0"
+  ]
+}
